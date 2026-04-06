@@ -1,0 +1,579 @@
+{
+  "summary": {
+    "total_alerts": 92,
+    "unique_incidents": 34,
+    "deduplication_ratio": 2.7058823529411766,
+    "processing_time_seconds": 0.004843950271606445,
+    "timestamp": "2026-04-06T17:59:12.038995"
+  },
+  "incidents": [
+    {
+      "incident_id": "inc-4e7a1d0f",
+      "root_cause": "Database",
+      "confidence": 88.08888888888889,
+      "alert_ids": [
+        "cus-e1ccb8a1",
+        "cus-b91a41d7",
+        "spl-e95b6651",
+        "cus-b26fa778"
+      ],
+      "alert_count": 4,
+      "first_alert_time": "2026-04-06T16:01:49.519658Z",
+      "last_alert_time": "2026-04-06T16:04:02.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-cda50628",
+      "root_cause": "Unknown",
+      "confidence": 89.86666666666667,
+      "alert_ids": [
+        "spl-35d843b0",
+        "spl-16e67d00",
+        "dat-0e184483",
+        "dat-bdec1139"
+      ],
+      "alert_count": 4,
+      "first_alert_time": "2026-04-06T16:10:50.519658Z",
+      "last_alert_time": "2026-04-06T16:12:23.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-1dd6b4b1",
+      "root_cause": "Disk",
+      "confidence": 77.11111111111111,
+      "alert_ids": [
+        "pro-b4cf73a5",
+        "pro-5ebbdff9",
+        "pro-e3951a6a",
+        "spl-88637ff2"
+      ],
+      "alert_count": 4,
+      "first_alert_time": "2026-04-06T16:06:50.519658Z",
+      "last_alert_time": "2026-04-06T16:09:25.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "worker"
+      ]
+    },
+    {
+      "incident_id": "inc-aff561c1",
+      "root_cause": "CPU",
+      "confidence": 80.6,
+      "alert_ids": [
+        "dat-47118108",
+        "pro-460997fc",
+        "dat-6ef0b45b"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T15:56:59.519658Z",
+      "last_alert_time": "2026-04-06T15:58:50.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-ca4f0e05",
+      "root_cause": "Unknown",
+      "confidence": 96.53333333333333,
+      "alert_ids": [
+        "dat-727a098e",
+        "spl-1aa2cd23",
+        "dat-1199741d",
+        "spl-923e3a18",
+        "spl-c1781513",
+        "dat-e119d2b6"
+      ],
+      "alert_count": 6,
+      "first_alert_time": "2026-04-06T16:10:02.519658Z",
+      "last_alert_time": "2026-04-06T16:12:12.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-b223cfbc",
+      "root_cause": "CPU",
+      "confidence": 87.73333333333333,
+      "alert_ids": [
+        "pro-cc940559",
+        "dat-27b998ce",
+        "dat-3feac144",
+        "dat-54d9d37a"
+      ],
+      "alert_count": 4,
+      "first_alert_time": "2026-04-06T15:56:04.519658Z",
+      "last_alert_time": "2026-04-06T15:58:25.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-1196d191",
+      "root_cause": "Unknown",
+      "confidence": 60.8,
+      "alert_ids": [
+        "pro-73628519",
+        "dat-c83778e0"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:04:58.519658Z",
+      "last_alert_time": "2026-04-06T16:06:22.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-e9e485ce",
+      "root_cause": "Unknown",
+      "confidence": 67.73333333333333,
+      "alert_ids": [
+        "spl-c2adb1f4",
+        "spl-fb39e19a"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:17:23.519658Z",
+      "last_alert_time": "2026-04-06T16:17:55.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-56a1bf84",
+      "root_cause": "Database",
+      "confidence": 73.2,
+      "alert_ids": [
+        "spl-de1f7119",
+        "spl-140778f8",
+        "spl-fddabaf5"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T16:14:31.519658Z",
+      "last_alert_time": "2026-04-06T16:15:43.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-41b85b88",
+      "root_cause": "Unknown",
+      "confidence": 78.2,
+      "alert_ids": [
+        "spl-0d40bc25",
+        "spl-367d5a5c",
+        "dat-36a3783e"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T16:09:33.519658Z",
+      "last_alert_time": "2026-04-06T16:12:00.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-0878a8ee",
+      "root_cause": "Database",
+      "confidence": 96.61333333333333,
+      "alert_ids": [
+        "cus-73065693",
+        "cus-0ea9bf3c",
+        "spl-cb719b1f",
+        "spl-99d82873",
+        "spl-26d9adfa",
+        "dat-dc800e57"
+      ],
+      "alert_count": 6,
+      "first_alert_time": "2026-04-06T16:01:24.519658Z",
+      "last_alert_time": "2026-04-06T16:03:31.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-0e74cc9d",
+      "root_cause": "Unknown",
+      "confidence": 71.28888888888889,
+      "alert_ids": [
+        "dat-21dbf717",
+        "dat-a55e06a4",
+        "dat-08234e25",
+        "dat-1ad5a4da"
+      ],
+      "alert_count": 4,
+      "first_alert_time": "2026-04-06T16:15:46.519658Z",
+      "last_alert_time": "2026-04-06T16:16:47.519658Z",
+      "severity": "info",
+      "affected_services": [
+        "cache"
+      ]
+    },
+    {
+      "incident_id": "inc-82dfa3a7",
+      "root_cause": "Unknown",
+      "confidence": 73.2,
+      "alert_ids": [
+        "cus-afc195a6",
+        "spl-915ac01d",
+        "cus-1da4cf4c"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T16:12:55.519658Z",
+      "last_alert_time": "2026-04-06T16:14:07.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "queue"
+      ]
+    },
+    {
+      "incident_id": "inc-6abca0d6",
+      "root_cause": "Memory",
+      "confidence": 74.13333333333333,
+      "alert_ids": [
+        "pro-5c8b5e56",
+        "dat-894edb5f",
+        "pro-6305fe56"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T15:59:58.519658Z",
+      "last_alert_time": "2026-04-06T16:00:56.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-460c38ae",
+      "root_cause": "Memory",
+      "confidence": 62.8,
+      "alert_ids": [
+        "spl-9c90cb36",
+        "pro-6681f714"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T15:59:26.519658Z",
+      "last_alert_time": "2026-04-06T16:00:35.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-3df1f3ba",
+      "root_cause": "Unknown",
+      "confidence": 70.13333333333333,
+      "alert_ids": [
+        "spl-ac056754",
+        "spl-66ec5d24"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:15:06.519658Z",
+      "last_alert_time": "2026-04-06T16:15:20.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-a7a51d64",
+      "root_cause": "Memory",
+      "confidence": 71.6,
+      "alert_ids": [
+        "dat-cee09c85",
+        "spl-4df3c121",
+        "spl-2ec10bac"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T15:59:11.519658Z",
+      "last_alert_time": "2026-04-06T16:00:47.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-4ba9563a",
+      "root_cause": "CPU",
+      "confidence": 86.0,
+      "alert_ids": [
+        "dat-b657ba80",
+        "dat-61bac633",
+        "pro-c93734ef"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T15:57:15.519658Z",
+      "last_alert_time": "2026-04-06T15:57:45.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-109013f3",
+      "root_cause": "Unknown",
+      "confidence": 81.0,
+      "alert_ids": [
+        "dat-99b1e113",
+        "dat-1ca505b8",
+        "dat-6e8c6763"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T16:10:28.519658Z",
+      "last_alert_time": "2026-04-06T16:12:13.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-ddf9d033",
+      "root_cause": "Memory",
+      "confidence": 69.33333333333334,
+      "alert_ids": [
+        "dat-3ed86d73",
+        "dat-bba9b040"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:00:25.519658Z",
+      "last_alert_time": "2026-04-06T16:00:45.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-cd651e49",
+      "root_cause": "Unknown",
+      "confidence": 68.93333333333334,
+      "alert_ids": [
+        "cus-8e4636b9",
+        "spl-ef25fcb4"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:13:52.519658Z",
+      "last_alert_time": "2026-04-06T16:14:15.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "queue"
+      ]
+    },
+    {
+      "incident_id": "inc-c004e79d",
+      "root_cause": "Unknown",
+      "confidence": 16.0,
+      "alert_ids": [
+        "dat-e4f916b5"
+      ],
+      "alert_count": 1,
+      "first_alert_time": "2026-04-06T16:16:09.519658Z",
+      "last_alert_time": "2026-04-06T16:16:09.519658Z",
+      "severity": "info",
+      "affected_services": [
+        "cache"
+      ]
+    },
+    {
+      "incident_id": "inc-75e7e21c",
+      "root_cause": "Unknown",
+      "confidence": 26.0,
+      "alert_ids": [
+        "pro-3b8f3bdf"
+      ],
+      "alert_count": 1,
+      "first_alert_time": "2026-04-06T16:14:56.519658Z",
+      "last_alert_time": "2026-04-06T16:14:56.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-3e5ba4af",
+      "root_cause": "Unknown",
+      "confidence": 78.66666666666666,
+      "alert_ids": [
+        "dat-75bc46ea",
+        "cus-701cf003"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:03:57.519658Z",
+      "last_alert_time": "2026-04-06T16:04:22.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-d38b8570",
+      "root_cause": "CPU",
+      "confidence": 68.13333333333333,
+      "alert_ids": [
+        "cus-b24774c6",
+        "cus-d586c7d1"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:12:52.519658Z",
+      "last_alert_time": "2026-04-06T16:13:21.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "queue"
+      ]
+    },
+    {
+      "incident_id": "inc-34ac86b1",
+      "root_cause": "Unknown",
+      "confidence": 69.86666666666667,
+      "alert_ids": [
+        "pro-66e35cfd",
+        "pro-18f68780"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:05:24.519658Z",
+      "last_alert_time": "2026-04-06T16:05:40.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-b492b07c",
+      "root_cause": "Unknown",
+      "confidence": 67.86666666666667,
+      "alert_ids": [
+        "cus-b9072953",
+        "cus-3549792d"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:17:02.519658Z",
+      "last_alert_time": "2026-04-06T16:17:33.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-1775382c",
+      "root_cause": "Unknown",
+      "confidence": 62.53333333333333,
+      "alert_ids": [
+        "pro-1eb5955d",
+        "dat-77315d3d"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:04:51.519658Z",
+      "last_alert_time": "2026-04-06T16:06:02.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-74acc392",
+      "root_cause": "Unknown",
+      "confidence": 69.33333333333334,
+      "alert_ids": [
+        "pro-78ed89cb",
+        "pro-37738e31"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:06:01.519658Z",
+      "last_alert_time": "2026-04-06T16:06:21.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-a624fc57",
+      "root_cause": "Database",
+      "confidence": 74.13333333333333,
+      "alert_ids": [
+        "dat-b3a8547a",
+        "dat-4e16708a"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:01:15.519658Z",
+      "last_alert_time": "2026-04-06T16:02:14.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "database"
+      ]
+    },
+    {
+      "incident_id": "inc-6cf0e4a1",
+      "root_cause": "Disk",
+      "confidence": 70.46666666666667,
+      "alert_ids": [
+        "spl-766385d2",
+        "pro-ca0ad1b4",
+        "spl-2bf57d69"
+      ],
+      "alert_count": 3,
+      "first_alert_time": "2026-04-06T16:07:11.519658Z",
+      "last_alert_time": "2026-04-06T16:09:04.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "worker"
+      ]
+    },
+    {
+      "incident_id": "inc-e6afdb5d",
+      "root_cause": "Disk",
+      "confidence": 65.06666666666666,
+      "alert_ids": [
+        "spl-9615cd34",
+        "pro-f701545b"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T16:07:32.519658Z",
+      "last_alert_time": "2026-04-06T16:08:24.519658Z",
+      "severity": "warning",
+      "affected_services": [
+        "worker"
+      ]
+    },
+    {
+      "incident_id": "inc-cdba2535",
+      "root_cause": "CPU",
+      "confidence": 80.66666666666666,
+      "alert_ids": [
+        "dat-19222fd1",
+        "dat-b261bb49"
+      ],
+      "alert_count": 2,
+      "first_alert_time": "2026-04-06T15:58:23.519658Z",
+      "last_alert_time": "2026-04-06T15:58:33.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "api"
+      ]
+    },
+    {
+      "incident_id": "inc-3fa5a416",
+      "root_cause": "Database",
+      "confidence": 36.0,
+      "alert_ids": [
+        "dat-7c82f06a"
+      ],
+      "alert_count": 1,
+      "first_alert_time": "2026-04-06T16:01:57.519658Z",
+      "last_alert_time": "2026-04-06T16:01:57.519658Z",
+      "severity": "critical",
+      "affected_services": [
+        "database"
+      ]
+    }
+  ]
+}

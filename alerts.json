@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "cus-e1ccb8a1",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:01:49.519658Z",
+    "severity": "critical",
+    "message": "Database: too many connections (251/250)",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-35d843b0",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:10:50.519658Z",
+    "severity": "critical",
+    "message": "High error rate: 6% on API",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-16e67d00",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:11:19.519658Z",
+    "severity": "critical",
+    "message": "High error rate: 6% on API",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-e3951a6a",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:07:56.519658Z",
+    "severity": "warning",
+    "message": "Disk usage > 90% on prod-worker-01",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-47118108",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:56:59.519658Z",
+    "severity": "critical",
+    "message": "prod-api-01: CPU at 95%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 78.19
+  },
+  {
+    "id": "dat-727a098e",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:10:02.519658Z",
+    "severity": "critical",
+    "message": "API error rate threshold exceeded (5.2%)",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-6ef0b45b",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:58:50.519658Z",
+    "severity": "critical",
+    "message": "prod-api-01: CPU at 95%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 64.09
+  },
+  {
+    "id": "pro-b4cf73a5",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:06:50.519658Z",
+    "severity": "warning",
+    "message": "Disk usage > 90% on prod-worker-01",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-54d9d37a",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:58:25.519658Z",
+    "severity": "critical",
+    "message": "CPU usage > 90% on prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 91.03
+  },
+  {
+    "id": "pro-cc940559",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T15:56:04.519658Z",
+    "severity": "critical",
+    "message": "CPU usage > 90% on prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 59.09
+  },
+  {
+    "id": "pro-73628519",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:04:58.519658Z",
+    "severity": "warning",
+    "message": "High latency detected: 2.5s response time",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-fb39e19a",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:17:55.519658Z",
+    "severity": "warning",
+    "message": "SSL certificate expiring in 7 days",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "global",
+      "scenario": "SSL Certificate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-fddabaf5",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:15:43.519658Z",
+    "severity": "warning",
+    "message": "Database replication lag: 15s on prod-db-replica",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-west-2",
+      "scenario": "Replication Lag"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-b91a41d7",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:01:53.519658Z",
+    "severity": "critical",
+    "message": "Database: too many connections (251/250)",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-36a3783e",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:12:00.519658Z",
+    "severity": "critical",
+    "message": "Service prod-api: 5.8% of requests failing",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-88637ff2",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:09:25.519658Z",
+    "severity": "warning",
+    "message": "Disk usage > 90% on prod-worker-01",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-73065693",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:01:24.519658Z",
+    "severity": "critical",
+    "message": "DB connection timeout on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-c1781513",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:11:36.519658Z",
+    "severity": "critical",
+    "message": "API error rate threshold exceeded (5.2%)",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-08234e25",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:16:25.519658Z",
+    "severity": "info",
+    "message": "Redis cache hit ratio dropped to 78%",
+    "tags": {
+      "environment": "prod",
+      "service": "cache",
+      "region": "us-east-1",
+      "scenario": "Cache Miss Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-915ac01d",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:13:47.519658Z",
+    "severity": "warning",
+    "message": "RabbitMQ queue backup on prod-queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-894edb5f",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:00:36.519658Z",
+    "severity": "warning",
+    "message": "prod-api-02 memory threshold exceeded",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 59.93
+  },
+  {
+    "id": "spl-9c90cb36",
+    "source": "splunk",
+    "timestamp": "2026-04-06T15:59:26.519658Z",
+    "severity": "warning",
+    "message": "Memory alert: prod-api-02 at 87%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 82.41
+  },
+  {
+    "id": "spl-66ec5d24",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:15:20.519658Z",
+    "severity": "warning",
+    "message": "Replication delay on replica: 12s",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-west-2",
+      "scenario": "Replication Lag"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-cee09c85",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:59:11.519658Z",
+    "severity": "warning",
+    "message": "High memory on prod-api-02: 88%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 73.85
+  },
+  {
+    "id": "pro-c93734ef",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T15:57:45.519658Z",
+    "severity": "critical",
+    "message": "CPU threshold exceeded: prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 67.23
+  },
+  {
+    "id": "spl-1aa2cd23",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:10:08.519658Z",
+    "severity": "critical",
+    "message": "API error rate threshold exceeded (5.2%)",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-0d40bc25",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:09:33.519658Z",
+    "severity": "critical",
+    "message": "Service prod-api: 5.8% of requests failing",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-6e8c6763",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:12:13.519658Z",
+    "severity": "critical",
+    "message": "Error rate > 5% on prod-api service",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-bba9b040",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:00:45.519658Z",
+    "severity": "warning",
+    "message": "Memory usage > 85% on prod-api-02",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 71.65
+  },
+  {
+    "id": "spl-e95b6651",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:02:38.519658Z",
+    "severity": "critical",
+    "message": "Database: too many connections (251/250)",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-2ec10bac",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:00:47.519658Z",
+    "severity": "warning",
+    "message": "High memory on prod-api-02: 88%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 63.41
+  },
+  {
+    "id": "dat-61bac633",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:57:43.519658Z",
+    "severity": "critical",
+    "message": "CPU threshold exceeded: prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 86.87
+  },
+  {
+    "id": "cus-8e4636b9",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:13:52.519658Z",
+    "severity": "warning",
+    "message": "Message queue backlog: 5000 messages on prod-queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-e4f916b5",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:16:09.519658Z",
+    "severity": "info",
+    "message": "High cache miss rate detected: 22%",
+    "tags": {
+      "environment": "prod",
+      "service": "cache",
+      "region": "us-east-1",
+      "scenario": "Cache Miss Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-5ebbdff9",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:06:54.519658Z",
+    "severity": "warning",
+    "message": "Disk usage > 90% on prod-worker-01",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-3b8f3bdf",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:14:56.519658Z",
+    "severity": "warning",
+    "message": "MySQL replication lag > 10s",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-west-2",
+      "scenario": "Replication Lag"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-a55e06a4",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:16:04.519658Z",
+    "severity": "info",
+    "message": "Redis cache hit ratio dropped to 78%",
+    "tags": {
+      "environment": "prod",
+      "service": "cache",
+      "region": "us-east-1",
+      "scenario": "Cache Miss Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-701cf003",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:04:22.519658Z",
+    "severity": "critical",
+    "message": "PostgreSQL: connection limit reached",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-b26fa778",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:04:02.519658Z",
+    "severity": "critical",
+    "message": "Database: too many connections (251/250)",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-99b1e113",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:10:28.519658Z",
+    "severity": "critical",
+    "message": "Error rate > 5% on prod-api service",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-b24774c6",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:12:52.519658Z",
+    "severity": "warning",
+    "message": "Message processing lagging: 5100 in queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-18f68780",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:05:40.519658Z",
+    "severity": "warning",
+    "message": "prod-api-03: P95 latency 2300ms",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-0ea9bf3c",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:01:35.519658Z",
+    "severity": "critical",
+    "message": "DB connection timeout on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-5c8b5e56",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T15:59:58.519658Z",
+    "severity": "warning",
+    "message": "prod-api-02 memory threshold exceeded",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 52.99
+  },
+  {
+    "id": "dat-21dbf717",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:15:46.519658Z",
+    "severity": "info",
+    "message": "Redis cache hit ratio dropped to 78%",
+    "tags": {
+      "environment": "prod",
+      "service": "cache",
+      "region": "us-east-1",
+      "scenario": "Cache Miss Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-3549792d",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:17:33.519658Z",
+    "severity": "warning",
+    "message": "Certificate renewal needed: prod.example.com expires in 168 hours",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "global",
+      "scenario": "SSL Certificate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-1eb5955d",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:04:51.519658Z",
+    "severity": "warning",
+    "message": "API response time > 2s from prod-api-03",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-c83778e0",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:06:22.519658Z",
+    "severity": "warning",
+    "message": "High latency detected: 2.5s response time",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-0e184483",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:11:43.519658Z",
+    "severity": "critical",
+    "message": "High error rate: 6% on API",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-77315d3d",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:06:02.519658Z",
+    "severity": "warning",
+    "message": "API response time > 2s from prod-api-03",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-75bc46ea",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:03:57.519658Z",
+    "severity": "critical",
+    "message": "PostgreSQL: connection limit reached",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-78ed89cb",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:06:01.519658Z",
+    "severity": "warning",
+    "message": "Response time threshold exceeded",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-923e3a18",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:11:11.519658Z",
+    "severity": "critical",
+    "message": "API error rate threshold exceeded (5.2%)",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-6681f714",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:00:35.519658Z",
+    "severity": "warning",
+    "message": "Memory alert: prod-api-02 at 87%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 54.44
+  },
+  {
+    "id": "pro-460997fc",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T15:57:56.519658Z",
+    "severity": "critical",
+    "message": "prod-api-01: CPU at 95%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 85.77
+  },
+  {
+    "id": "dat-4e16708a",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:02:14.519658Z",
+    "severity": "critical",
+    "message": "Postgres connection pool saturated",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-ef25fcb4",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:14:15.519658Z",
+    "severity": "warning",
+    "message": "Message queue backlog: 5000 messages on prod-queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-2bf57d69",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:09:04.519658Z",
+    "severity": "warning",
+    "message": "prod-worker-01: disk space critical",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-f701545b",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:08:24.519658Z",
+    "severity": "warning",
+    "message": "Disk capacity alert: 93% used",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-1ad5a4da",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:16:47.519658Z",
+    "severity": "info",
+    "message": "Redis cache hit ratio dropped to 78%",
+    "tags": {
+      "environment": "prod",
+      "service": "cache",
+      "region": "us-east-1",
+      "scenario": "Cache Miss Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-66e35cfd",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:05:24.519658Z",
+    "severity": "warning",
+    "message": "prod-api-03: P95 latency 2300ms",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "cus-d586c7d1",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:13:21.519658Z",
+    "severity": "warning",
+    "message": "Message processing lagging: 5100 in queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-b657ba80",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:57:15.519658Z",
+    "severity": "critical",
+    "message": "CPU threshold exceeded: prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 61.23
+  },
+  {
+    "id": "dat-b261bb49",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:58:33.519658Z",
+    "severity": "critical",
+    "message": "Process consuming 92% CPU on api server",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 68.2
+  },
+  {
+    "id": "cus-1da4cf4c",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:14:07.519658Z",
+    "severity": "warning",
+    "message": "RabbitMQ queue backup on prod-queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-99d82873",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:02:56.519658Z",
+    "severity": "critical",
+    "message": "DB connection timeout on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-ca0ad1b4",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:08:37.519658Z",
+    "severity": "warning",
+    "message": "prod-worker-01: disk space critical",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-e119d2b6",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:12:12.519658Z",
+    "severity": "critical",
+    "message": "API error rate threshold exceeded (5.2%)",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-27b998ce",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:56:32.519658Z",
+    "severity": "critical",
+    "message": "CPU usage > 90% on prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 82.23
+  },
+  {
+    "id": "spl-140778f8",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:15:32.519658Z",
+    "severity": "warning",
+    "message": "Database replication lag: 15s on prod-db-replica",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-west-2",
+      "scenario": "Replication Lag"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-3feac144",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:57:22.519658Z",
+    "severity": "critical",
+    "message": "CPU usage > 90% on prod-api-01",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 88.12
+  },
+  {
+    "id": "cus-afc195a6",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:12:55.519658Z",
+    "severity": "warning",
+    "message": "RabbitMQ queue backup on prod-queue",
+    "tags": {
+      "environment": "prod",
+      "service": "queue",
+      "region": "us-east-1",
+      "scenario": "Queue Depth"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "pro-6305fe56",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:00:56.519658Z",
+    "severity": "warning",
+    "message": "prod-api-02 memory threshold exceeded",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 61.38
+  },
+  {
+    "id": "dat-7c82f06a",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:01:57.519658Z",
+    "severity": "critical",
+    "message": "Database connection pool exhausted on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-1199741d",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:10:25.519658Z",
+    "severity": "critical",
+    "message": "API error rate threshold exceeded (5.2%)",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-9615cd34",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:07:32.519658Z",
+    "severity": "warning",
+    "message": "Disk capacity alert: 93% used",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-4df3c121",
+    "source": "splunk",
+    "timestamp": "2026-04-06T15:59:46.519658Z",
+    "severity": "warning",
+    "message": "High memory on prod-api-02: 88%",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 64.29
+  },
+  {
+    "id": "pro-37738e31",
+    "source": "prometheus",
+    "timestamp": "2026-04-06T16:06:21.519658Z",
+    "severity": "warning",
+    "message": "Response time threshold exceeded",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "eu-west-1",
+      "scenario": "Network Latency"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-766385d2",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:07:11.519658Z",
+    "severity": "warning",
+    "message": "prod-worker-01: disk space critical",
+    "tags": {
+      "environment": "prod",
+      "service": "worker",
+      "region": "us-east-1",
+      "scenario": "Disk Space"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-b3a8547a",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:01:15.519658Z",
+    "severity": "critical",
+    "message": "Postgres connection pool saturated",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-3ed86d73",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:00:25.519658Z",
+    "severity": "warning",
+    "message": "Memory usage > 85% on prod-api-02",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-west-2",
+      "scenario": "Memory High"
+    },
+    "metric_value": 65.44
+  },
+  {
+    "id": "cus-b9072953",
+    "source": "custom",
+    "timestamp": "2026-04-06T16:17:02.519658Z",
+    "severity": "warning",
+    "message": "Certificate renewal needed: prod.example.com expires in 168 hours",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "global",
+      "scenario": "SSL Certificate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-ac056754",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:15:06.519658Z",
+    "severity": "warning",
+    "message": "Replication delay on replica: 12s",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-west-2",
+      "scenario": "Replication Lag"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-1ca505b8",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:12:06.519658Z",
+    "severity": "critical",
+    "message": "Error rate > 5% on prod-api service",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-26d9adfa",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:03:06.519658Z",
+    "severity": "critical",
+    "message": "DB connection timeout on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-19222fd1",
+    "source": "datadog",
+    "timestamp": "2026-04-06T15:58:23.519658Z",
+    "severity": "critical",
+    "message": "Process consuming 92% CPU on api server",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "CPU High"
+    },
+    "metric_value": 72.6
+  },
+  {
+    "id": "dat-bdec1139",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:12:23.519658Z",
+    "severity": "critical",
+    "message": "High error rate: 6% on API",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "dat-dc800e57",
+    "source": "datadog",
+    "timestamp": "2026-04-06T16:03:31.519658Z",
+    "severity": "critical",
+    "message": "DB connection timeout on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-cb719b1f",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:01:48.519658Z",
+    "severity": "critical",
+    "message": "DB connection timeout on prod-db",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-east-1",
+      "scenario": "Database Connection"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-c2adb1f4",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:17:23.519658Z",
+    "severity": "warning",
+    "message": "SSL certificate expiring in 7 days",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "global",
+      "scenario": "SSL Certificate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-367d5a5c",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:10:54.519658Z",
+    "severity": "critical",
+    "message": "Service prod-api: 5.8% of requests failing",
+    "tags": {
+      "environment": "prod",
+      "service": "api",
+      "region": "us-east-1",
+      "scenario": "Service Error Rate"
+    },
+    "metric_value": null
+  },
+  {
+    "id": "spl-de1f7119",
+    "source": "splunk",
+    "timestamp": "2026-04-06T16:14:31.519658Z",
+    "severity": "warning",
+    "message": "Database replication lag: 15s on prod-db-replica",
+    "tags": {
+      "environment": "prod",
+      "service": "database",
+      "region": "us-west-2",
+      "scenario": "Replication Lag"
+    },
+    "metric_value": null
+  }
+]

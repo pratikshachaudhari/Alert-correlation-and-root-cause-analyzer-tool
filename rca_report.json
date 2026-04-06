@@ -1,0 +1,644 @@
+{
+  "summary": {
+    "total_incidents": 34,
+    "timestamp": "2026-04-06T18:05:13.005795"
+  },
+  "incidents": [
+    {
+      "incident_id": "inc-4a33d789",
+      "alert_count": 4,
+      "severity": "critical",
+      "root_cause": "Database Connection Pool Exhausted",
+      "confidence": 57.8079365079365,
+      "recommended_actions": [
+        "Increase database connection pool size",
+        "Review and optimize slow queries",
+        "Check for connection leaks in application",
+        "Monitor active connections in real-time",
+        "Consider connection pooling middleware (PgBouncer, ProxySQL)"
+      ],
+      "alert_ids": [
+        "cus-e1ccb8a1",
+        "cus-b91a41d7",
+        "spl-e95b6651",
+        "cus-b26fa778"
+      ]
+    },
+    {
+      "incident_id": "inc-48948273",
+      "alert_count": 4,
+      "severity": "critical",
+      "root_cause": "Service Error",
+      "confidence": 44.680952380952384,
+      "recommended_actions": [
+        "Check application error logs",
+        "Review recent code changes",
+        "Verify dependencies are available",
+        "Check rate limiting and quotas",
+        "Restart affected services"
+      ],
+      "alert_ids": [
+        "spl-35d843b0",
+        "spl-16e67d00",
+        "dat-0e184483",
+        "dat-bdec1139"
+      ]
+    },
+    {
+      "incident_id": "inc-67e87598",
+      "alert_count": 4,
+      "severity": "warning",
+      "root_cause": "Disk Space Critical",
+      "confidence": 45.68888888888889,
+      "recommended_actions": [
+        "Delete old logs or archived data",
+        "Increase disk capacity",
+        "Review what's consuming disk space (du -sh)",
+        "Clean up temporary files",
+        "Configure log rotation if not already enabled"
+      ],
+      "alert_ids": [
+        "pro-b4cf73a5",
+        "pro-5ebbdff9",
+        "pro-e3951a6a",
+        "spl-88637ff2"
+      ]
+    },
+    {
+      "incident_id": "inc-279ff44c",
+      "alert_count": 3,
+      "severity": "critical",
+      "root_cause": "High CPU Usage",
+      "confidence": 54.05,
+      "recommended_actions": [
+        "Identify high-CPU processes using 'top' or cloud metrics",
+        "Profile application to find CPU-intensive code",
+        "Scale horizontally (add more instances)",
+        "Optimize algorithms or database queries",
+        "Check for runaway background processes"
+      ],
+      "alert_ids": [
+        "dat-47118108",
+        "pro-460997fc",
+        "dat-6ef0b45b"
+      ]
+    },
+    {
+      "incident_id": "inc-bde043d5",
+      "alert_count": 6,
+      "severity": "critical",
+      "root_cause": "Service Error",
+      "confidence": 45.560952380952386,
+      "recommended_actions": [
+        "Check application error logs",
+        "Review recent code changes",
+        "Verify dependencies are available",
+        "Check rate limiting and quotas",
+        "Restart affected services"
+      ],
+      "alert_ids": [
+        "dat-727a098e",
+        "spl-1aa2cd23",
+        "dat-1199741d",
+        "spl-923e3a18",
+        "spl-c1781513",
+        "dat-e119d2b6"
+      ]
+    },
+    {
+      "incident_id": "inc-50b26852",
+      "alert_count": 4,
+      "severity": "critical",
+      "root_cause": "High CPU Usage",
+      "confidence": 55.7,
+      "recommended_actions": [
+        "Identify high-CPU processes using 'top' or cloud metrics",
+        "Profile application to find CPU-intensive code",
+        "Scale horizontally (add more instances)",
+        "Optimize algorithms or database queries",
+        "Check for runaway background processes"
+      ],
+      "alert_ids": [
+        "pro-cc940559",
+        "dat-27b998ce",
+        "dat-3feac144",
+        "dat-54d9d37a"
+      ]
+    },
+    {
+      "incident_id": "inc-512aa005",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "High Latency",
+      "confidence": 55.2,
+      "recommended_actions": [
+        "Check database performance (slow queries)",
+        "Verify network is not saturated",
+        "Review application profiling data",
+        "Check if caching layer is working",
+        "Scale services handling the traffic"
+      ],
+      "alert_ids": [
+        "pro-73628519",
+        "dat-c83778e0"
+      ]
+    },
+    {
+      "incident_id": "inc-7eb34dce",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Certificate Expiration",
+      "confidence": 85.06666666666666,
+      "recommended_actions": [
+        "Renew SSL/TLS certificate immediately",
+        "Update certificate on load balancer/reverse proxy",
+        "Set up automated certificate renewal (Let's Encrypt)",
+        "Verify certificate is deployed across all services",
+        "Monitor certificate expiration dates going forward"
+      ],
+      "alert_ids": [
+        "spl-c2adb1f4",
+        "spl-fb39e19a"
+      ]
+    },
+    {
+      "incident_id": "inc-99e9c620",
+      "alert_count": 3,
+      "severity": "warning",
+      "root_cause": "Replication Lag",
+      "confidence": 100,
+      "recommended_actions": [
+        "Check replica performance (CPU, disk I/O)",
+        "Review network bandwidth to replica",
+        "Optimize queries on primary database",
+        "Check for long-running transactions",
+        "Consider using faster storage for replica"
+      ],
+      "alert_ids": [
+        "spl-de1f7119",
+        "spl-140778f8",
+        "spl-fddabaf5"
+      ]
+    },
+    {
+      "incident_id": "inc-393b9960",
+      "alert_count": 3,
+      "severity": "critical",
+      "root_cause": "Service Error",
+      "confidence": 46.81428571428572,
+      "recommended_actions": [
+        "Check application error logs",
+        "Review recent code changes",
+        "Verify dependencies are available",
+        "Check rate limiting and quotas",
+        "Restart affected services"
+      ],
+      "alert_ids": [
+        "spl-0d40bc25",
+        "spl-367d5a5c",
+        "dat-36a3783e"
+      ]
+    },
+    {
+      "incident_id": "inc-91069bce",
+      "alert_count": 6,
+      "severity": "critical",
+      "root_cause": "High Latency",
+      "confidence": 48.84,
+      "recommended_actions": [
+        "Check database performance (slow queries)",
+        "Verify network is not saturated",
+        "Review application profiling data",
+        "Check if caching layer is working",
+        "Scale services handling the traffic"
+      ],
+      "alert_ids": [
+        "cus-73065693",
+        "cus-0ea9bf3c",
+        "spl-cb719b1f",
+        "spl-99d82873",
+        "spl-26d9adfa",
+        "dat-dc800e57"
+      ]
+    },
+    {
+      "incident_id": "inc-f9e41063",
+      "alert_count": 4,
+      "severity": "info",
+      "root_cause": "Unknown",
+      "confidence": 0.0,
+      "recommended_actions": [
+        "Check recent deployments or configuration changes",
+        "Review application and system logs",
+        "Monitor resource utilization (CPU, memory, disk, network)",
+        "Check for dependency/service availability",
+        "Verify network connectivity and firewalls"
+      ],
+      "alert_ids": [
+        "dat-21dbf717",
+        "dat-a55e06a4",
+        "dat-08234e25",
+        "dat-1ad5a4da"
+      ]
+    },
+    {
+      "incident_id": "inc-d31a11ca",
+      "alert_count": 3,
+      "severity": "warning",
+      "root_cause": "Unknown",
+      "confidence": 0.0,
+      "recommended_actions": [
+        "Check recent deployments or configuration changes",
+        "Review application and system logs",
+        "Monitor resource utilization (CPU, memory, disk, network)",
+        "Check for dependency/service availability",
+        "Verify network connectivity and firewalls"
+      ],
+      "alert_ids": [
+        "cus-afc195a6",
+        "spl-915ac01d",
+        "cus-1da4cf4c"
+      ]
+    },
+    {
+      "incident_id": "inc-7188440d",
+      "alert_count": 3,
+      "severity": "warning",
+      "root_cause": "Memory Exhaustion",
+      "confidence": 45.666666666666664,
+      "recommended_actions": [
+        "Identify memory-leaking processes",
+        "Review recent deployments for memory regressions",
+        "Increase instance memory or scale horizontally",
+        "Clear cache and restart services if needed",
+        "Monitor garbage collection metrics"
+      ],
+      "alert_ids": [
+        "pro-5c8b5e56",
+        "dat-894edb5f",
+        "pro-6305fe56"
+      ]
+    },
+    {
+      "incident_id": "inc-99c6e3dc",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Memory Exhaustion",
+      "confidence": 43.7,
+      "recommended_actions": [
+        "Identify memory-leaking processes",
+        "Review recent deployments for memory regressions",
+        "Increase instance memory or scale horizontally",
+        "Clear cache and restart services if needed",
+        "Monitor garbage collection metrics"
+      ],
+      "alert_ids": [
+        "spl-9c90cb36",
+        "pro-6681f714"
+      ]
+    },
+    {
+      "incident_id": "inc-6dc7bb08",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Replication Lag",
+      "confidence": 90.46666666666667,
+      "recommended_actions": [
+        "Check replica performance (CPU, disk I/O)",
+        "Review network bandwidth to replica",
+        "Optimize queries on primary database",
+        "Check for long-running transactions",
+        "Consider using faster storage for replica"
+      ],
+      "alert_ids": [
+        "spl-ac056754",
+        "spl-66ec5d24"
+      ]
+    },
+    {
+      "incident_id": "inc-efba436f",
+      "alert_count": 3,
+      "severity": "warning",
+      "root_cause": "Memory Exhaustion",
+      "confidence": 45.416666666666664,
+      "recommended_actions": [
+        "Identify memory-leaking processes",
+        "Review recent deployments for memory regressions",
+        "Increase instance memory or scale horizontally",
+        "Clear cache and restart services if needed",
+        "Monitor garbage collection metrics"
+      ],
+      "alert_ids": [
+        "dat-cee09c85",
+        "spl-4df3c121",
+        "spl-2ec10bac"
+      ]
+    },
+    {
+      "incident_id": "inc-87991de9",
+      "alert_count": 3,
+      "severity": "critical",
+      "root_cause": "High CPU Usage",
+      "confidence": 55.5,
+      "recommended_actions": [
+        "Identify high-CPU processes using 'top' or cloud metrics",
+        "Profile application to find CPU-intensive code",
+        "Scale horizontally (add more instances)",
+        "Optimize algorithms or database queries",
+        "Check for runaway background processes"
+      ],
+      "alert_ids": [
+        "dat-b657ba80",
+        "dat-61bac633",
+        "pro-c93734ef"
+      ]
+    },
+    {
+      "incident_id": "inc-df790de6",
+      "alert_count": 3,
+      "severity": "critical",
+      "root_cause": "Service Error",
+      "confidence": 45.83095238095238,
+      "recommended_actions": [
+        "Check application error logs",
+        "Review recent code changes",
+        "Verify dependencies are available",
+        "Check rate limiting and quotas",
+        "Restart affected services"
+      ],
+      "alert_ids": [
+        "dat-99b1e113",
+        "dat-1ca505b8",
+        "dat-6e8c6763"
+      ]
+    },
+    {
+      "incident_id": "inc-04453866",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Memory Exhaustion",
+      "confidence": 46.666666666666664,
+      "recommended_actions": [
+        "Identify memory-leaking processes",
+        "Review recent deployments for memory regressions",
+        "Increase instance memory or scale horizontally",
+        "Clear cache and restart services if needed",
+        "Monitor garbage collection metrics"
+      ],
+      "alert_ids": [
+        "dat-3ed86d73",
+        "dat-bba9b040"
+      ]
+    },
+    {
+      "incident_id": "inc-df97ad5b",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Service Error",
+      "confidence": 39.94761904761905,
+      "recommended_actions": [
+        "Check application error logs",
+        "Review recent code changes",
+        "Verify dependencies are available",
+        "Check rate limiting and quotas",
+        "Restart affected services"
+      ],
+      "alert_ids": [
+        "cus-8e4636b9",
+        "spl-ef25fcb4"
+      ]
+    },
+    {
+      "incident_id": "inc-1625adb6",
+      "alert_count": 1,
+      "severity": "info",
+      "root_cause": "Unknown",
+      "confidence": 0.0,
+      "recommended_actions": [
+        "Check recent deployments or configuration changes",
+        "Review application and system logs",
+        "Monitor resource utilization (CPU, memory, disk, network)",
+        "Check for dependency/service availability",
+        "Verify network connectivity and firewalls"
+      ],
+      "alert_ids": [
+        "dat-e4f916b5"
+      ]
+    },
+    {
+      "incident_id": "inc-cf9f29eb",
+      "alert_count": 1,
+      "severity": "warning",
+      "root_cause": "Replication Lag",
+      "confidence": 100.0,
+      "recommended_actions": [
+        "Check replica performance (CPU, disk I/O)",
+        "Review network bandwidth to replica",
+        "Optimize queries on primary database",
+        "Check for long-running transactions",
+        "Consider using faster storage for replica"
+      ],
+      "alert_ids": [
+        "pro-3b8f3bdf"
+      ]
+    },
+    {
+      "incident_id": "inc-3887fe8b",
+      "alert_count": 2,
+      "severity": "critical",
+      "root_cause": "Database Connection Pool Exhausted",
+      "confidence": 60.11904761904762,
+      "recommended_actions": [
+        "Increase database connection pool size",
+        "Review and optimize slow queries",
+        "Check for connection leaks in application",
+        "Monitor active connections in real-time",
+        "Consider connection pooling middleware (PgBouncer, ProxySQL)"
+      ],
+      "alert_ids": [
+        "dat-75bc46ea",
+        "cus-701cf003"
+      ]
+    },
+    {
+      "incident_id": "inc-da88af87",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Replication Lag",
+      "confidence": 49.03333333333333,
+      "recommended_actions": [
+        "Check replica performance (CPU, disk I/O)",
+        "Review network bandwidth to replica",
+        "Optimize queries on primary database",
+        "Check for long-running transactions",
+        "Consider using faster storage for replica"
+      ],
+      "alert_ids": [
+        "cus-b24774c6",
+        "cus-d586c7d1"
+      ]
+    },
+    {
+      "incident_id": "inc-3e24e618",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "High Latency",
+      "confidence": 44.53333333333333,
+      "recommended_actions": [
+        "Check database performance (slow queries)",
+        "Verify network is not saturated",
+        "Review application profiling data",
+        "Check if caching layer is working",
+        "Scale services handling the traffic"
+      ],
+      "alert_ids": [
+        "pro-66e35cfd",
+        "pro-18f68780"
+      ]
+    },
+    {
+      "incident_id": "inc-aceefc94",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Certificate Expiration",
+      "confidence": 85.03333333333333,
+      "recommended_actions": [
+        "Renew SSL/TLS certificate immediately",
+        "Update certificate on load balancer/reverse proxy",
+        "Set up automated certificate renewal (Let's Encrypt)",
+        "Verify certificate is deployed across all services",
+        "Monitor certificate expiration dates going forward"
+      ],
+      "alert_ids": [
+        "cus-b9072953",
+        "cus-3549792d"
+      ]
+    },
+    {
+      "incident_id": "inc-0ef1acd3",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "High Latency",
+      "confidence": 41.63333333333333,
+      "recommended_actions": [
+        "Check database performance (slow queries)",
+        "Verify network is not saturated",
+        "Review application profiling data",
+        "Check if caching layer is working",
+        "Scale services handling the traffic"
+      ],
+      "alert_ids": [
+        "pro-1eb5955d",
+        "dat-77315d3d"
+      ]
+    },
+    {
+      "incident_id": "inc-813530e2",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "High Latency",
+      "confidence": 43.333333333333336,
+      "recommended_actions": [
+        "Check database performance (slow queries)",
+        "Verify network is not saturated",
+        "Review application profiling data",
+        "Check if caching layer is working",
+        "Scale services handling the traffic"
+      ],
+      "alert_ids": [
+        "pro-78ed89cb",
+        "pro-37738e31"
+      ]
+    },
+    {
+      "incident_id": "inc-6b64dce9",
+      "alert_count": 2,
+      "severity": "critical",
+      "root_cause": "Database Connection Pool Exhausted",
+      "confidence": 61.25238095238095,
+      "recommended_actions": [
+        "Increase database connection pool size",
+        "Review and optimize slow queries",
+        "Check for connection leaks in application",
+        "Monitor active connections in real-time",
+        "Consider connection pooling middleware (PgBouncer, ProxySQL)"
+      ],
+      "alert_ids": [
+        "dat-b3a8547a",
+        "dat-4e16708a"
+      ]
+    },
+    {
+      "incident_id": "inc-88838763",
+      "alert_count": 3,
+      "severity": "warning",
+      "root_cause": "Disk Space Critical",
+      "confidence": 61.88333333333333,
+      "recommended_actions": [
+        "Delete old logs or archived data",
+        "Increase disk capacity",
+        "Review what's consuming disk space (du -sh)",
+        "Clean up temporary files",
+        "Configure log rotation if not already enabled"
+      ],
+      "alert_ids": [
+        "spl-766385d2",
+        "pro-ca0ad1b4",
+        "spl-2bf57d69"
+      ]
+    },
+    {
+      "incident_id": "inc-d031456e",
+      "alert_count": 2,
+      "severity": "warning",
+      "root_cause": "Disk Space Critical",
+      "confidence": 61.733333333333334,
+      "recommended_actions": [
+        "Delete old logs or archived data",
+        "Increase disk capacity",
+        "Review what's consuming disk space (du -sh)",
+        "Clean up temporary files",
+        "Configure log rotation if not already enabled"
+      ],
+      "alert_ids": [
+        "spl-9615cd34",
+        "pro-f701545b"
+      ]
+    },
+    {
+      "incident_id": "inc-13efe110",
+      "alert_count": 2,
+      "severity": "critical",
+      "root_cause": "High CPU Usage",
+      "confidence": 75.33333333333333,
+      "recommended_actions": [
+        "Identify high-CPU processes using 'top' or cloud metrics",
+        "Profile application to find CPU-intensive code",
+        "Scale horizontally (add more instances)",
+        "Optimize algorithms or database queries",
+        "Check for runaway background processes"
+      ],
+      "alert_ids": [
+        "dat-19222fd1",
+        "dat-b261bb49"
+      ]
+    },
+    {
+      "incident_id": "inc-91bed303",
+      "alert_count": 1,
+      "severity": "critical",
+      "root_cause": "Database Connection Pool Exhausted",
+      "confidence": 61.42857142857142,
+      "recommended_actions": [
+        "Increase database connection pool size",
+        "Review and optimize slow queries",
+        "Check for connection leaks in application",
+        "Monitor active connections in real-time",
+        "Consider connection pooling middleware (PgBouncer, ProxySQL)"
+      ],
+      "alert_ids": [
+        "dat-7c82f06a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "inc-3bc11d4b": {
+    "alert_count": 22,
+    "primary_alert": "pro-cc940559",
+    "primary_message": "CPU usage > 90% on prod-api-01",
+    "severity": "critical",
+    "time_span_seconds": 292.0,
+    "alerts": [
+      "pro-cc940559",
+      "dat-27b998ce",
+      "dat-47118108",
+      "dat-b657ba80",
+      "dat-3feac144",
+      "dat-61bac633",
+      "pro-c93734ef",
+      "pro-460997fc",
+      "dat-19222fd1",
+      "dat-54d9d37a",
+      "dat-b261bb49",
+      "dat-6ef0b45b",
+      "dat-cee09c85",
+      "spl-9c90cb36",
+      "spl-4df3c121",
+      "pro-5c8b5e56",
+      "dat-3ed86d73",
+      "pro-6681f714",
+      "dat-894edb5f",
+      "dat-bba9b040",
+      "spl-2ec10bac",
+      "pro-6305fe56"
+    ],
+    "relationships": [
+      {
+        "from_alert": "pro-cc940559",
+        "to_alert": "dat-27b998ce",
+        "time_diff_seconds": 28.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-27b998ce",
+        "to_alert": "dat-47118108",
+        "time_diff_seconds": 27.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-47118108",
+        "to_alert": "dat-b657ba80",
+        "time_diff_seconds": 16.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-b657ba80",
+        "to_alert": "dat-3feac144",
+        "time_diff_seconds": 7.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-3feac144",
+        "to_alert": "dat-61bac633",
+        "time_diff_seconds": 21.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-61bac633",
+        "to_alert": "pro-c93734ef",
+        "time_diff_seconds": 2.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-c93734ef",
+        "to_alert": "pro-460997fc",
+        "time_diff_seconds": 11.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-460997fc",
+        "to_alert": "dat-19222fd1",
+        "time_diff_seconds": 27.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-19222fd1",
+        "to_alert": "dat-54d9d37a",
+        "time_diff_seconds": 2.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-54d9d37a",
+        "to_alert": "dat-b261bb49",
+        "time_diff_seconds": 8.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-b261bb49",
+        "to_alert": "dat-6ef0b45b",
+        "time_diff_seconds": 17.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-6ef0b45b",
+        "to_alert": "dat-cee09c85",
+        "time_diff_seconds": 21.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-cee09c85",
+        "to_alert": "spl-9c90cb36",
+        "time_diff_seconds": 15.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-9c90cb36",
+        "to_alert": "spl-4df3c121",
+        "time_diff_seconds": 20.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-4df3c121",
+        "to_alert": "pro-5c8b5e56",
+        "time_diff_seconds": 12.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-5c8b5e56",
+        "to_alert": "dat-3ed86d73",
+        "time_diff_seconds": 27.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-3ed86d73",
+        "to_alert": "pro-6681f714",
+        "time_diff_seconds": 10.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-6681f714",
+        "to_alert": "dat-894edb5f",
+        "time_diff_seconds": 1.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-894edb5f",
+        "to_alert": "dat-bba9b040",
+        "time_diff_seconds": 9.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-bba9b040",
+        "to_alert": "spl-2ec10bac",
+        "time_diff_seconds": 2.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-2ec10bac",
+        "to_alert": "pro-6305fe56",
+        "time_diff_seconds": 9.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      }
+    ],
+    "affected_services": [
+      "api"
+    ],
+    "first_alert": "2026-04-06T15:56:04.519658+00:00",
+    "last_alert": "2026-04-06T16:00:56.519658+00:00"
+  },
+  "inc-fc110d1d": {
+    "alert_count": 21,
+    "primary_alert": "dat-b3a8547a",
+    "primary_message": "Postgres connection pool saturated",
+    "severity": "critical",
+    "time_span_seconds": 287.0,
+    "alerts": [
+      "dat-b3a8547a",
+      "cus-73065693",
+      "cus-0ea9bf3c",
+      "spl-cb719b1f",
+      "cus-e1ccb8a1",
+      "cus-b91a41d7",
+      "dat-7c82f06a",
+      "dat-4e16708a",
+      "spl-e95b6651",
+      "spl-99d82873",
+      "spl-26d9adfa",
+      "dat-dc800e57",
+      "dat-75bc46ea",
+      "cus-b26fa778",
+      "cus-701cf003",
+      "pro-1eb5955d",
+      "pro-73628519",
+      "pro-66e35cfd",
+      "pro-18f68780",
+      "pro-78ed89cb",
+      "dat-77315d3d"
+    ],
+    "relationships": [
+      {
+        "from_alert": "dat-b3a8547a",
+        "to_alert": "cus-73065693",
+        "time_diff_seconds": 9.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-73065693",
+        "to_alert": "cus-0ea9bf3c",
+        "time_diff_seconds": 11.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-0ea9bf3c",
+        "to_alert": "spl-cb719b1f",
+        "time_diff_seconds": 13.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-cb719b1f",
+        "to_alert": "cus-e1ccb8a1",
+        "time_diff_seconds": 1.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-e1ccb8a1",
+        "to_alert": "cus-b91a41d7",
+        "time_diff_seconds": 4.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-b91a41d7",
+        "to_alert": "dat-7c82f06a",
+        "time_diff_seconds": 4.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-7c82f06a",
+        "to_alert": "dat-4e16708a",
+        "time_diff_seconds": 17.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-4e16708a",
+        "to_alert": "spl-e95b6651",
+        "time_diff_seconds": 24.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-e95b6651",
+        "to_alert": "spl-99d82873",
+        "time_diff_seconds": 18.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-99d82873",
+        "to_alert": "spl-26d9adfa",
+        "time_diff_seconds": 10.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-26d9adfa",
+        "to_alert": "dat-dc800e57",
+        "time_diff_seconds": 25.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-dc800e57",
+        "to_alert": "dat-75bc46ea",
+        "time_diff_seconds": 26.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-75bc46ea",
+        "to_alert": "cus-b26fa778",
+        "time_diff_seconds": 5.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-b26fa778",
+        "to_alert": "cus-701cf003",
+        "time_diff_seconds": 20.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-701cf003",
+        "to_alert": "pro-1eb5955d",
+        "time_diff_seconds": 29.0,
+        "from_service": "database",
+        "to_service": "api",
+        "type": "propagation"
+      },
+      {
+        "from_alert": "pro-1eb5955d",
+        "to_alert": "pro-73628519",
+        "time_diff_seconds": 7.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-73628519",
+        "to_alert": "pro-66e35cfd",
+        "time_diff_seconds": 26.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-66e35cfd",
+        "to_alert": "pro-18f68780",
+        "time_diff_seconds": 16.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-18f68780",
+        "to_alert": "pro-78ed89cb",
+        "time_diff_seconds": 21.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-78ed89cb",
+        "to_alert": "dat-77315d3d",
+        "time_diff_seconds": 1.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      }
+    ],
+    "affected_services": [
+      "database",
+      "api"
+    ],
+    "first_alert": "2026-04-06T16:01:15.519658+00:00",
+    "last_alert": "2026-04-06T16:06:02.519658+00:00"
+  },
+  "inc-dea36ba5": {
+    "alert_count": 20,
+    "primary_alert": "spl-0d40bc25",
+    "primary_message": "Service prod-api: 5.8% of requests failing",
+    "severity": "critical",
+    "time_span_seconds": 298.0,
+    "alerts": [
+      "pro-37738e31",
+      "dat-c83778e0",
+      "pro-b4cf73a5",
+      "pro-5ebbdff9",
+      "spl-766385d2",
+      "spl-9615cd34",
+      "pro-e3951a6a",
+      "pro-f701545b",
+      "pro-ca0ad1b4",
+      "spl-2bf57d69",
+      "spl-88637ff2",
+      "spl-0d40bc25",
+      "dat-727a098e",
+      "spl-1aa2cd23",
+      "dat-1199741d",
+      "dat-99b1e113",
+      "spl-35d843b0",
+      "spl-367d5a5c",
+      "spl-923e3a18",
+      "spl-16e67d00"
+    ],
+    "relationships": [
+      {
+        "from_alert": "pro-37738e31",
+        "to_alert": "dat-c83778e0",
+        "time_diff_seconds": 1.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-c83778e0",
+        "to_alert": "pro-b4cf73a5",
+        "time_diff_seconds": 28.0,
+        "from_service": "api",
+        "to_service": "worker",
+        "type": "propagation"
+      },
+      {
+        "from_alert": "pro-b4cf73a5",
+        "to_alert": "pro-5ebbdff9",
+        "time_diff_seconds": 4.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-5ebbdff9",
+        "to_alert": "spl-766385d2",
+        "time_diff_seconds": 17.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-766385d2",
+        "to_alert": "spl-9615cd34",
+        "time_diff_seconds": 21.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-9615cd34",
+        "to_alert": "pro-e3951a6a",
+        "time_diff_seconds": 24.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-e3951a6a",
+        "to_alert": "pro-f701545b",
+        "time_diff_seconds": 28.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-f701545b",
+        "to_alert": "pro-ca0ad1b4",
+        "time_diff_seconds": 13.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-ca0ad1b4",
+        "to_alert": "spl-2bf57d69",
+        "time_diff_seconds": 27.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-2bf57d69",
+        "to_alert": "spl-88637ff2",
+        "time_diff_seconds": 21.0,
+        "from_service": "worker",
+        "to_service": "worker",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-88637ff2",
+        "to_alert": "spl-0d40bc25",
+        "time_diff_seconds": 8.0,
+        "from_service": "worker",
+        "to_service": "api",
+        "type": "cascade"
+      },
+      {
+        "from_alert": "spl-0d40bc25",
+        "to_alert": "dat-727a098e",
+        "time_diff_seconds": 29.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-727a098e",
+        "to_alert": "spl-1aa2cd23",
+        "time_diff_seconds": 6.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-1aa2cd23",
+        "to_alert": "dat-1199741d",
+        "time_diff_seconds": 17.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-1199741d",
+        "to_alert": "dat-99b1e113",
+        "time_diff_seconds": 3.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-99b1e113",
+        "to_alert": "spl-35d843b0",
+        "time_diff_seconds": 22.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-35d843b0",
+        "to_alert": "spl-367d5a5c",
+        "time_diff_seconds": 4.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-367d5a5c",
+        "to_alert": "spl-923e3a18",
+        "time_diff_seconds": 17.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-923e3a18",
+        "to_alert": "spl-16e67d00",
+        "time_diff_seconds": 8.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      }
+    ],
+    "affected_services": [
+      "api",
+      "worker"
+    ],
+    "first_alert": "2026-04-06T16:06:21.519658+00:00",
+    "last_alert": "2026-04-06T16:11:19.519658+00:00"
+  },
+  "inc-6c539047": {
+    "alert_count": 24,
+    "primary_alert": "spl-c1781513",
+    "primary_message": "API error rate threshold exceeded (5.2%)",
+    "severity": "critical",
+    "time_span_seconds": 289.0,
+    "alerts": [
+      "spl-c1781513",
+      "dat-0e184483",
+      "dat-36a3783e",
+      "dat-1ca505b8",
+      "dat-e119d2b6",
+      "dat-6e8c6763",
+      "dat-bdec1139",
+      "cus-b24774c6",
+      "cus-afc195a6",
+      "cus-d586c7d1",
+      "spl-915ac01d",
+      "cus-8e4636b9",
+      "cus-1da4cf4c",
+      "spl-ef25fcb4",
+      "spl-de1f7119",
+      "pro-3b8f3bdf",
+      "spl-ac056754",
+      "spl-66ec5d24",
+      "spl-140778f8",
+      "spl-fddabaf5",
+      "dat-21dbf717",
+      "dat-a55e06a4",
+      "dat-e4f916b5",
+      "dat-08234e25"
+    ],
+    "relationships": [
+      {
+        "from_alert": "spl-c1781513",
+        "to_alert": "dat-0e184483",
+        "time_diff_seconds": 7.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-0e184483",
+        "to_alert": "dat-36a3783e",
+        "time_diff_seconds": 17.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-36a3783e",
+        "to_alert": "dat-1ca505b8",
+        "time_diff_seconds": 6.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-1ca505b8",
+        "to_alert": "dat-e119d2b6",
+        "time_diff_seconds": 6.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-e119d2b6",
+        "to_alert": "dat-6e8c6763",
+        "time_diff_seconds": 1.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-6e8c6763",
+        "to_alert": "dat-bdec1139",
+        "time_diff_seconds": 10.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-bdec1139",
+        "to_alert": "cus-b24774c6",
+        "time_diff_seconds": 29.0,
+        "from_service": "api",
+        "to_service": "queue",
+        "type": "propagation"
+      },
+      {
+        "from_alert": "cus-b24774c6",
+        "to_alert": "cus-afc195a6",
+        "time_diff_seconds": 3.0,
+        "from_service": "queue",
+        "to_service": "queue",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-afc195a6",
+        "to_alert": "cus-d586c7d1",
+        "time_diff_seconds": 26.0,
+        "from_service": "queue",
+        "to_service": "queue",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-d586c7d1",
+        "to_alert": "spl-915ac01d",
+        "time_diff_seconds": 26.0,
+        "from_service": "queue",
+        "to_service": "queue",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-915ac01d",
+        "to_alert": "cus-8e4636b9",
+        "time_diff_seconds": 5.0,
+        "from_service": "queue",
+        "to_service": "queue",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-8e4636b9",
+        "to_alert": "cus-1da4cf4c",
+        "time_diff_seconds": 15.0,
+        "from_service": "queue",
+        "to_service": "queue",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-1da4cf4c",
+        "to_alert": "spl-ef25fcb4",
+        "time_diff_seconds": 8.0,
+        "from_service": "queue",
+        "to_service": "queue",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-ef25fcb4",
+        "to_alert": "spl-de1f7119",
+        "time_diff_seconds": 16.0,
+        "from_service": "queue",
+        "to_service": "database",
+        "type": "propagation"
+      },
+      {
+        "from_alert": "spl-de1f7119",
+        "to_alert": "pro-3b8f3bdf",
+        "time_diff_seconds": 25.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "pro-3b8f3bdf",
+        "to_alert": "spl-ac056754",
+        "time_diff_seconds": 10.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-ac056754",
+        "to_alert": "spl-66ec5d24",
+        "time_diff_seconds": 14.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-66ec5d24",
+        "to_alert": "spl-140778f8",
+        "time_diff_seconds": 12.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-140778f8",
+        "to_alert": "spl-fddabaf5",
+        "time_diff_seconds": 11.0,
+        "from_service": "database",
+        "to_service": "database",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-fddabaf5",
+        "to_alert": "dat-21dbf717",
+        "time_diff_seconds": 3.0,
+        "from_service": "database",
+        "to_service": "cache",
+        "type": "propagation"
+      },
+      {
+        "from_alert": "dat-21dbf717",
+        "to_alert": "dat-a55e06a4",
+        "time_diff_seconds": 18.0,
+        "from_service": "cache",
+        "to_service": "cache",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-a55e06a4",
+        "to_alert": "dat-e4f916b5",
+        "time_diff_seconds": 5.0,
+        "from_service": "cache",
+        "to_service": "cache",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "dat-e4f916b5",
+        "to_alert": "dat-08234e25",
+        "time_diff_seconds": 16.0,
+        "from_service": "cache",
+        "to_service": "cache",
+        "type": "repeat"
+      }
+    ],
+    "affected_services": [
+      "api",
+      "database",
+      "queue",
+      "cache"
+    ],
+    "first_alert": "2026-04-06T16:11:36.519658+00:00",
+    "last_alert": "2026-04-06T16:16:25.519658+00:00"
+  },
+  "inc-4246ae61": {
+    "alert_count": 5,
+    "primary_alert": "cus-b9072953",
+    "primary_message": "Certificate renewal needed: prod.example.com expires in 168 hours",
+    "severity": "warning",
+    "time_span_seconds": 68.0,
+    "alerts": [
+      "dat-1ad5a4da",
+      "cus-b9072953",
+      "spl-c2adb1f4",
+      "cus-3549792d",
+      "spl-fb39e19a"
+    ],
+    "relationships": [
+      {
+        "from_alert": "dat-1ad5a4da",
+        "to_alert": "cus-b9072953",
+        "time_diff_seconds": 15.0,
+        "from_service": "cache",
+        "to_service": "api",
+        "type": "propagation"
+      },
+      {
+        "from_alert": "cus-b9072953",
+        "to_alert": "spl-c2adb1f4",
+        "time_diff_seconds": 21.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "spl-c2adb1f4",
+        "to_alert": "cus-3549792d",
+        "time_diff_seconds": 10.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      },
+      {
+        "from_alert": "cus-3549792d",
+        "to_alert": "spl-fb39e19a",
+        "time_diff_seconds": 22.0,
+        "from_service": "api",
+        "to_service": "api",
+        "type": "repeat"
+      }
+    ],
+    "affected_services": [
+      "api",
+      "cache"
+    ],
+    "first_alert": "2026-04-06T16:16:47.519658+00:00",
+    "last_alert": "2026-04-06T16:17:55.519658+00:00"
+  }
+}

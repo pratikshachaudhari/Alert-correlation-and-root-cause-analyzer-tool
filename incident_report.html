@@ -1,0 +1,3119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Report - Incident Analysis Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .metric {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 8px;
+        }
+        .incidents {
+            padding: 40px;
+        }
+        .incident-card {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .incident-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .incident-id {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .severity-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .severity-critical {
+            background: #ff4757;
+            color: white;
+        }
+        .severity-warning {
+            background: #ffa502;
+            color: white;
+        }
+        .severity-info {
+            background: #2ed573;
+            color: white;
+        }
+        .incident-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        .incident-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .meta-item {
+            font-size: 13px;
+        }
+        .meta-label {
+            color: #666;
+            font-weight: bold;
+        }
+        .meta-value {
+            color: #333;
+            margin-top: 4px;
+        }
+        .rca-section {
+            background: white;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        .rca-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .rca-content {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .actions-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .actions-list li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .actions-list li:before {
+            content: "✓ ";
+            color: #2ed573;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .alert-list {
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .alert-item {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 12px;
+            font-family: monospace;
+            color: #666;
+        }
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+        .timeline {
+            font-size: 12px;
+            color: #666;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e0e0e0;
+        }
+        .confidence-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: var(--confidence);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Incident Analysis Report</h1>
+            <p>Generated: 2026-04-06 18:14:22</p>
+        </div>
+
+        <div class="summary">
+            <div class="metric">
+                <div class="metric-label">Total Alerts</div>
+                <div class="metric-value">92</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Unique Incidents</div>
+                <div class="metric-value">34</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Dedup Ratio</div>
+                <div class="metric-value">2.7x</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Processing Time</div>
+                <div class="metric-value">0.005s</div>
+            </div>
+        </div>
+
+        <div class="incidents">
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-bace4218</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Database Connection Pool Exhausted
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">4</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">133.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">57.8079365079365%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Database Connection Pool Exhausted</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 57.8079365079365%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 57.8079365079365%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Increase database connection pool size</li>
+                        
+                        <li>Review and optimize slow queries</li>
+                        
+                        <li>Check for connection leaks in application</li>
+                        
+                        <li>Monitor active connections in real-time</li>
+                        
+                        <li>Consider connection pooling middleware (PgBouncer, ProxySQL)</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:01:49.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:04:02.519658+00:00<br>
+                        Duration: 133.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (4)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">cus-e1ccb8a1</div>
+                        
+                        <div class="alert-item">cus-b91a41d7</div>
+                        
+                        <div class="alert-item">spl-e95b6651</div>
+                        
+                        <div class="alert-item">cus-b26fa778</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-5059bfd1</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Service Error
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">4</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">93.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">44.680952380952384%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Service Error</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 44.680952380952384%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 44.680952380952384%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check application error logs</li>
+                        
+                        <li>Review recent code changes</li>
+                        
+                        <li>Verify dependencies are available</li>
+                        
+                        <li>Check rate limiting and quotas</li>
+                        
+                        <li>Restart affected services</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:10:50.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:12:23.519658+00:00<br>
+                        Duration: 93.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (4)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-35d843b0</div>
+                        
+                        <div class="alert-item">spl-16e67d00</div>
+                        
+                        <div class="alert-item">dat-0e184483</div>
+                        
+                        <div class="alert-item">dat-bdec1139</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-e4504be0</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Disk Space Critical
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">4</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">worker</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">155.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">45.68888888888889%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Disk Space Critical</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 45.68888888888889%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 45.68888888888889%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Delete old logs or archived data</li>
+                        
+                        <li>Increase disk capacity</li>
+                        
+                        <li>Review what's consuming disk space (du -sh)</li>
+                        
+                        <li>Clean up temporary files</li>
+                        
+                        <li>Configure log rotation if not already enabled</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:06:50.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:09:25.519658+00:00<br>
+                        Duration: 155.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (4)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-b4cf73a5</div>
+                        
+                        <div class="alert-item">pro-5ebbdff9</div>
+                        
+                        <div class="alert-item">pro-e3951a6a</div>
+                        
+                        <div class="alert-item">spl-88637ff2</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-9e744376</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High CPU Usage
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">111.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">54.05%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High CPU Usage</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 54.05%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 54.05%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify high-CPU processes using 'top' or cloud metrics</li>
+                        
+                        <li>Profile application to find CPU-intensive code</li>
+                        
+                        <li>Scale horizontally (add more instances)</li>
+                        
+                        <li>Optimize algorithms or database queries</li>
+                        
+                        <li>Check for runaway background processes</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:56:59.519658+00:00<br>
+                        Last Alert: 2026-04-06T15:58:50.519658+00:00<br>
+                        Duration: 111.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-47118108</div>
+                        
+                        <div class="alert-item">pro-460997fc</div>
+                        
+                        <div class="alert-item">dat-6ef0b45b</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-fcd75d35</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Service Error
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">6</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">130.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">45.560952380952386%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Service Error</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 45.560952380952386%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 45.560952380952386%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check application error logs</li>
+                        
+                        <li>Review recent code changes</li>
+                        
+                        <li>Verify dependencies are available</li>
+                        
+                        <li>Check rate limiting and quotas</li>
+                        
+                        <li>Restart affected services</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:10:02.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:12:12.519658+00:00<br>
+                        Duration: 130.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (6)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-727a098e</div>
+                        
+                        <div class="alert-item">spl-1aa2cd23</div>
+                        
+                        <div class="alert-item">dat-1199741d</div>
+                        
+                        <div class="alert-item">spl-923e3a18</div>
+                        
+                        <div class="alert-item">spl-c1781513</div>
+                        
+                        <div class="alert-item">dat-e119d2b6</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-dbb93a22</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High CPU Usage
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">4</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">141.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">55.7%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High CPU Usage</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 55.7%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 55.7%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify high-CPU processes using 'top' or cloud metrics</li>
+                        
+                        <li>Profile application to find CPU-intensive code</li>
+                        
+                        <li>Scale horizontally (add more instances)</li>
+                        
+                        <li>Optimize algorithms or database queries</li>
+                        
+                        <li>Check for runaway background processes</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:56:04.519658+00:00<br>
+                        Last Alert: 2026-04-06T15:58:25.519658+00:00<br>
+                        Duration: 141.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (4)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-cc940559</div>
+                        
+                        <div class="alert-item">dat-27b998ce</div>
+                        
+                        <div class="alert-item">dat-3feac144</div>
+                        
+                        <div class="alert-item">dat-54d9d37a</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-03ae6c4a</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High Latency
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">84.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">55.2%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High Latency</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 55.2%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 55.2%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check database performance (slow queries)</li>
+                        
+                        <li>Verify network is not saturated</li>
+                        
+                        <li>Review application profiling data</li>
+                        
+                        <li>Check if caching layer is working</li>
+                        
+                        <li>Scale services handling the traffic</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:04:58.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:06:22.519658+00:00<br>
+                        Duration: 84.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-73628519</div>
+                        
+                        <div class="alert-item">dat-c83778e0</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-265742a0</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Certificate Expiration
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">32.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">85.06666666666666%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Certificate Expiration</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 85.06666666666666%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 85.06666666666666%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Renew SSL/TLS certificate immediately</li>
+                        
+                        <li>Update certificate on load balancer/reverse proxy</li>
+                        
+                        <li>Set up automated certificate renewal (Let's Encrypt)</li>
+                        
+                        <li>Verify certificate is deployed across all services</li>
+                        
+                        <li>Monitor certificate expiration dates going forward</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:17:23.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:17:55.519658+00:00<br>
+                        Duration: 32.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-c2adb1f4</div>
+                        
+                        <div class="alert-item">spl-fb39e19a</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-803746c1</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Replication Lag
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">72.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">100%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Replication Lag</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 100%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 100%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check replica performance (CPU, disk I/O)</li>
+                        
+                        <li>Review network bandwidth to replica</li>
+                        
+                        <li>Optimize queries on primary database</li>
+                        
+                        <li>Check for long-running transactions</li>
+                        
+                        <li>Consider using faster storage for replica</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:14:31.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:15:43.519658+00:00<br>
+                        Duration: 72.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-de1f7119</div>
+                        
+                        <div class="alert-item">spl-140778f8</div>
+                        
+                        <div class="alert-item">spl-fddabaf5</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-94fed40e</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Service Error
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">147.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">46.81428571428572%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Service Error</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 46.81428571428572%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 46.81428571428572%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check application error logs</li>
+                        
+                        <li>Review recent code changes</li>
+                        
+                        <li>Verify dependencies are available</li>
+                        
+                        <li>Check rate limiting and quotas</li>
+                        
+                        <li>Restart affected services</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:09:33.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:12:00.519658+00:00<br>
+                        Duration: 147.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-0d40bc25</div>
+                        
+                        <div class="alert-item">spl-367d5a5c</div>
+                        
+                        <div class="alert-item">dat-36a3783e</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-f2a8d4d6</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High Latency
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">6</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">127.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">48.84%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High Latency</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 48.84%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 48.84%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check database performance (slow queries)</li>
+                        
+                        <li>Verify network is not saturated</li>
+                        
+                        <li>Review application profiling data</li>
+                        
+                        <li>Check if caching layer is working</li>
+                        
+                        <li>Scale services handling the traffic</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:01:24.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:03:31.519658+00:00<br>
+                        Duration: 127.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (6)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">cus-73065693</div>
+                        
+                        <div class="alert-item">cus-0ea9bf3c</div>
+                        
+                        <div class="alert-item">spl-cb719b1f</div>
+                        
+                        <div class="alert-item">spl-99d82873</div>
+                        
+                        <div class="alert-item">spl-26d9adfa</div>
+                        
+                        <div class="alert-item">dat-dc800e57</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-a17e1a3c</div>
+                    <span class="severity-badge severity-info">
+                        info
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Unknown
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">4</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">cache</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">61.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">0.0%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Unknown</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 0.0%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 0.0%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check recent deployments or configuration changes</li>
+                        
+                        <li>Review application and system logs</li>
+                        
+                        <li>Monitor resource utilization (CPU, memory, disk, network)</li>
+                        
+                        <li>Check for dependency/service availability</li>
+                        
+                        <li>Verify network connectivity and firewalls</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:15:46.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:16:47.519658+00:00<br>
+                        Duration: 61.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (4)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-21dbf717</div>
+                        
+                        <div class="alert-item">dat-a55e06a4</div>
+                        
+                        <div class="alert-item">dat-08234e25</div>
+                        
+                        <div class="alert-item">dat-1ad5a4da</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-7960c2ad</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Unknown
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">queue</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">72.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">0.0%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Unknown</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 0.0%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 0.0%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check recent deployments or configuration changes</li>
+                        
+                        <li>Review application and system logs</li>
+                        
+                        <li>Monitor resource utilization (CPU, memory, disk, network)</li>
+                        
+                        <li>Check for dependency/service availability</li>
+                        
+                        <li>Verify network connectivity and firewalls</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:12:55.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:14:07.519658+00:00<br>
+                        Duration: 72.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">cus-afc195a6</div>
+                        
+                        <div class="alert-item">spl-915ac01d</div>
+                        
+                        <div class="alert-item">cus-1da4cf4c</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-e5eb21fc</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Memory Exhaustion
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">58.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">45.666666666666664%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Memory Exhaustion</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 45.666666666666664%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 45.666666666666664%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify memory-leaking processes</li>
+                        
+                        <li>Review recent deployments for memory regressions</li>
+                        
+                        <li>Increase instance memory or scale horizontally</li>
+                        
+                        <li>Clear cache and restart services if needed</li>
+                        
+                        <li>Monitor garbage collection metrics</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:59:58.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:00:56.519658+00:00<br>
+                        Duration: 58.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-5c8b5e56</div>
+                        
+                        <div class="alert-item">dat-894edb5f</div>
+                        
+                        <div class="alert-item">pro-6305fe56</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-52fce40f</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Memory Exhaustion
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">69.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">43.7%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Memory Exhaustion</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 43.7%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 43.7%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify memory-leaking processes</li>
+                        
+                        <li>Review recent deployments for memory regressions</li>
+                        
+                        <li>Increase instance memory or scale horizontally</li>
+                        
+                        <li>Clear cache and restart services if needed</li>
+                        
+                        <li>Monitor garbage collection metrics</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:59:26.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:00:35.519658+00:00<br>
+                        Duration: 69.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-9c90cb36</div>
+                        
+                        <div class="alert-item">pro-6681f714</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-07a545f8</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Replication Lag
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">14.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">90.46666666666667%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Replication Lag</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 90.46666666666667%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 90.46666666666667%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check replica performance (CPU, disk I/O)</li>
+                        
+                        <li>Review network bandwidth to replica</li>
+                        
+                        <li>Optimize queries on primary database</li>
+                        
+                        <li>Check for long-running transactions</li>
+                        
+                        <li>Consider using faster storage for replica</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:15:06.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:15:20.519658+00:00<br>
+                        Duration: 14.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-ac056754</div>
+                        
+                        <div class="alert-item">spl-66ec5d24</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-32eea4d5</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Memory Exhaustion
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">96.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">45.416666666666664%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Memory Exhaustion</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 45.416666666666664%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 45.416666666666664%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify memory-leaking processes</li>
+                        
+                        <li>Review recent deployments for memory regressions</li>
+                        
+                        <li>Increase instance memory or scale horizontally</li>
+                        
+                        <li>Clear cache and restart services if needed</li>
+                        
+                        <li>Monitor garbage collection metrics</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:59:11.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:00:47.519658+00:00<br>
+                        Duration: 96.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-cee09c85</div>
+                        
+                        <div class="alert-item">spl-4df3c121</div>
+                        
+                        <div class="alert-item">spl-2ec10bac</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-fdff70b5</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High CPU Usage
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">30.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">55.5%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High CPU Usage</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 55.5%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 55.5%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify high-CPU processes using 'top' or cloud metrics</li>
+                        
+                        <li>Profile application to find CPU-intensive code</li>
+                        
+                        <li>Scale horizontally (add more instances)</li>
+                        
+                        <li>Optimize algorithms or database queries</li>
+                        
+                        <li>Check for runaway background processes</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:57:15.519658+00:00<br>
+                        Last Alert: 2026-04-06T15:57:45.519658+00:00<br>
+                        Duration: 30.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-b657ba80</div>
+                        
+                        <div class="alert-item">dat-61bac633</div>
+                        
+                        <div class="alert-item">pro-c93734ef</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-02735f7d</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Service Error
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">105.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">45.83095238095238%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Service Error</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 45.83095238095238%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 45.83095238095238%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check application error logs</li>
+                        
+                        <li>Review recent code changes</li>
+                        
+                        <li>Verify dependencies are available</li>
+                        
+                        <li>Check rate limiting and quotas</li>
+                        
+                        <li>Restart affected services</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:10:28.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:12:13.519658+00:00<br>
+                        Duration: 105.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-99b1e113</div>
+                        
+                        <div class="alert-item">dat-1ca505b8</div>
+                        
+                        <div class="alert-item">dat-6e8c6763</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-caa17673</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Memory Exhaustion
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">20.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">46.666666666666664%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Memory Exhaustion</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 46.666666666666664%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 46.666666666666664%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify memory-leaking processes</li>
+                        
+                        <li>Review recent deployments for memory regressions</li>
+                        
+                        <li>Increase instance memory or scale horizontally</li>
+                        
+                        <li>Clear cache and restart services if needed</li>
+                        
+                        <li>Monitor garbage collection metrics</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:00:25.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:00:45.519658+00:00<br>
+                        Duration: 20.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-3ed86d73</div>
+                        
+                        <div class="alert-item">dat-bba9b040</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-d116bcb3</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Service Error
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">queue</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">23.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">39.94761904761905%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Service Error</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 39.94761904761905%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 39.94761904761905%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check application error logs</li>
+                        
+                        <li>Review recent code changes</li>
+                        
+                        <li>Verify dependencies are available</li>
+                        
+                        <li>Check rate limiting and quotas</li>
+                        
+                        <li>Restart affected services</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:13:52.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:14:15.519658+00:00<br>
+                        Duration: 23.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">cus-8e4636b9</div>
+                        
+                        <div class="alert-item">spl-ef25fcb4</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-be9e0b5f</div>
+                    <span class="severity-badge severity-info">
+                        info
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Unknown
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">1</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">cache</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">0.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">0.0%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Unknown</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 0.0%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 0.0%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check recent deployments or configuration changes</li>
+                        
+                        <li>Review application and system logs</li>
+                        
+                        <li>Monitor resource utilization (CPU, memory, disk, network)</li>
+                        
+                        <li>Check for dependency/service availability</li>
+                        
+                        <li>Verify network connectivity and firewalls</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:16:09.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:16:09.519658+00:00<br>
+                        Duration: 0.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (1)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-e4f916b5</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-4307a6c9</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Replication Lag
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">1</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">0.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">100.0%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Replication Lag</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 100.0%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 100.0%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check replica performance (CPU, disk I/O)</li>
+                        
+                        <li>Review network bandwidth to replica</li>
+                        
+                        <li>Optimize queries on primary database</li>
+                        
+                        <li>Check for long-running transactions</li>
+                        
+                        <li>Consider using faster storage for replica</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:14:56.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:14:56.519658+00:00<br>
+                        Duration: 0.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (1)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-3b8f3bdf</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-b95ddf5f</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Database Connection Pool Exhausted
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">25.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">60.11904761904762%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Database Connection Pool Exhausted</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 60.11904761904762%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 60.11904761904762%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Increase database connection pool size</li>
+                        
+                        <li>Review and optimize slow queries</li>
+                        
+                        <li>Check for connection leaks in application</li>
+                        
+                        <li>Monitor active connections in real-time</li>
+                        
+                        <li>Consider connection pooling middleware (PgBouncer, ProxySQL)</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:03:57.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:04:22.519658+00:00<br>
+                        Duration: 25.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-75bc46ea</div>
+                        
+                        <div class="alert-item">cus-701cf003</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-f1b98e59</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Replication Lag
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">queue</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">29.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">49.03333333333333%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Replication Lag</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 49.03333333333333%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 49.03333333333333%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check replica performance (CPU, disk I/O)</li>
+                        
+                        <li>Review network bandwidth to replica</li>
+                        
+                        <li>Optimize queries on primary database</li>
+                        
+                        <li>Check for long-running transactions</li>
+                        
+                        <li>Consider using faster storage for replica</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:12:52.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:13:21.519658+00:00<br>
+                        Duration: 29.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">cus-b24774c6</div>
+                        
+                        <div class="alert-item">cus-d586c7d1</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-ed928718</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High Latency
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">16.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">44.53333333333333%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High Latency</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 44.53333333333333%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 44.53333333333333%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check database performance (slow queries)</li>
+                        
+                        <li>Verify network is not saturated</li>
+                        
+                        <li>Review application profiling data</li>
+                        
+                        <li>Check if caching layer is working</li>
+                        
+                        <li>Scale services handling the traffic</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:05:24.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:05:40.519658+00:00<br>
+                        Duration: 16.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-66e35cfd</div>
+                        
+                        <div class="alert-item">pro-18f68780</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-7ab681d9</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Certificate Expiration
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">31.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">85.03333333333333%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Certificate Expiration</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 85.03333333333333%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 85.03333333333333%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Renew SSL/TLS certificate immediately</li>
+                        
+                        <li>Update certificate on load balancer/reverse proxy</li>
+                        
+                        <li>Set up automated certificate renewal (Let's Encrypt)</li>
+                        
+                        <li>Verify certificate is deployed across all services</li>
+                        
+                        <li>Monitor certificate expiration dates going forward</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:17:02.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:17:33.519658+00:00<br>
+                        Duration: 31.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">cus-b9072953</div>
+                        
+                        <div class="alert-item">cus-3549792d</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-1ce217bf</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High Latency
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">71.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">41.63333333333333%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High Latency</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 41.63333333333333%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 41.63333333333333%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check database performance (slow queries)</li>
+                        
+                        <li>Verify network is not saturated</li>
+                        
+                        <li>Review application profiling data</li>
+                        
+                        <li>Check if caching layer is working</li>
+                        
+                        <li>Scale services handling the traffic</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:04:51.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:06:02.519658+00:00<br>
+                        Duration: 71.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-1eb5955d</div>
+                        
+                        <div class="alert-item">dat-77315d3d</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-c65289ee</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High Latency
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">20.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">43.333333333333336%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High Latency</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 43.333333333333336%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 43.333333333333336%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Check database performance (slow queries)</li>
+                        
+                        <li>Verify network is not saturated</li>
+                        
+                        <li>Review application profiling data</li>
+                        
+                        <li>Check if caching layer is working</li>
+                        
+                        <li>Scale services handling the traffic</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:06:01.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:06:21.519658+00:00<br>
+                        Duration: 20.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">pro-78ed89cb</div>
+                        
+                        <div class="alert-item">pro-37738e31</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-15dcaac8</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Database Connection Pool Exhausted
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">59.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">61.25238095238095%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Database Connection Pool Exhausted</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 61.25238095238095%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 61.25238095238095%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Increase database connection pool size</li>
+                        
+                        <li>Review and optimize slow queries</li>
+                        
+                        <li>Check for connection leaks in application</li>
+                        
+                        <li>Monitor active connections in real-time</li>
+                        
+                        <li>Consider connection pooling middleware (PgBouncer, ProxySQL)</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:01:15.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:02:14.519658+00:00<br>
+                        Duration: 59.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-b3a8547a</div>
+                        
+                        <div class="alert-item">dat-4e16708a</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-f57adb7b</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Disk Space Critical
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">3</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">worker</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">113.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">61.88333333333333%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Disk Space Critical</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 61.88333333333333%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 61.88333333333333%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Delete old logs or archived data</li>
+                        
+                        <li>Increase disk capacity</li>
+                        
+                        <li>Review what's consuming disk space (du -sh)</li>
+                        
+                        <li>Clean up temporary files</li>
+                        
+                        <li>Configure log rotation if not already enabled</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:07:11.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:09:04.519658+00:00<br>
+                        Duration: 113.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (3)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-766385d2</div>
+                        
+                        <div class="alert-item">pro-ca0ad1b4</div>
+                        
+                        <div class="alert-item">spl-2bf57d69</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-7f85e5ac</div>
+                    <span class="severity-badge severity-warning">
+                        warning
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Disk Space Critical
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">worker</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">52.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">61.733333333333334%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Disk Space Critical</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 61.733333333333334%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 61.733333333333334%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Delete old logs or archived data</li>
+                        
+                        <li>Increase disk capacity</li>
+                        
+                        <li>Review what's consuming disk space (du -sh)</li>
+                        
+                        <li>Clean up temporary files</li>
+                        
+                        <li>Configure log rotation if not already enabled</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:07:32.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:08:24.519658+00:00<br>
+                        Duration: 52.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">spl-9615cd34</div>
+                        
+                        <div class="alert-item">pro-f701545b</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-edfff429</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    High CPU Usage
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">2</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">api</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">10.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">75.33333333333333%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> High CPU Usage</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 75.33333333333333%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 75.33333333333333%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Identify high-CPU processes using 'top' or cloud metrics</li>
+                        
+                        <li>Profile application to find CPU-intensive code</li>
+                        
+                        <li>Scale horizontally (add more instances)</li>
+                        
+                        <li>Optimize algorithms or database queries</li>
+                        
+                        <li>Check for runaway background processes</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T15:58:23.519658+00:00<br>
+                        Last Alert: 2026-04-06T15:58:33.519658+00:00<br>
+                        Duration: 10.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (2)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-19222fd1</div>
+                        
+                        <div class="alert-item">dat-b261bb49</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="incident-card">
+                <div class="incident-header">
+                    <div class="incident-id">inc-db64bdd4</div>
+                    <span class="severity-badge severity-critical">
+                        critical
+                    </span>
+                </div>
+
+                <div class="incident-title">
+                    Database Connection Pool Exhausted
+                </div>
+
+                <div class="incident-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Alerts</div>
+                        <div class="meta-value">1</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Services</div>
+                        <div class="meta-value">database</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Time Window</div>
+                        <div class="meta-value">0.0s</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Confidence</div>
+                        <div class="meta-value">61.42857142857142%</div>
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Root Cause Analysis</div>
+                    <div class="rca-content">
+                        <p><strong>Primary Cause:</strong> Database Connection Pool Exhausted</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="--confidence: 61.42857142857142%"></div>
+                        </div>
+                        <p style="margin-top: 8px; font-size: 12px;">Confidence: 61.42857142857142%</p>
+                    </div>
+                </div>
+
+                
+                <div class="rca-section">
+                    <div class="rca-title">Recommended Actions</div>
+                    <ul class="actions-list">
+                        
+                        <li>Increase database connection pool size</li>
+                        
+                        <li>Review and optimize slow queries</li>
+                        
+                        <li>Check for connection leaks in application</li>
+                        
+                        <li>Monitor active connections in real-time</li>
+                        
+                        <li>Consider connection pooling middleware (PgBouncer, ProxySQL)</li>
+                        
+                    </ul>
+                </div>
+                
+
+                <div class="rca-section">
+                    <div class="rca-title">Timeline</div>
+                    <div class="timeline">
+                        First Alert: 2026-04-06T16:01:57.519658+00:00<br>
+                        Last Alert: 2026-04-06T16:01:57.519658+00:00<br>
+                        Duration: 0.0 seconds
+                    </div>
+                </div>
+
+                <div class="rca-section">
+                    <div class="rca-title">Related Alerts (1)</div>
+                    <div class="alert-list">
+                        
+                        <div class="alert-item">dat-7c82f06a</div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="footer">
+            <p>Alert Analyzer v0.2.0 | Generated on 2026-04-06 18:14:22</p>
+        </div>
+    </div>
+</body>
+</html>
+        
