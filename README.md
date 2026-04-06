@@ -313,7 +313,7 @@ python -m pytest tests/test_analyzer.py --cov=src --cov-report=html
 
 **Pratiksha Chaudhari**
 - GitHub: [@pratikshachaudhari](https://github.com/pratikshachaudhari)
-- LinkedIn: [Pratiksha Chaudhari](www.linkedin.com/in/pratiksha-c-8990001b3)
+- LinkedIn: [Pratiksha Chaudhari](https://www.linkedin.com/in/pratiksha-c-8990001b3/?skipRedirect=true)
 - Email: pratikshamilan19@gmail.com
 
 ## Acknowledgments
