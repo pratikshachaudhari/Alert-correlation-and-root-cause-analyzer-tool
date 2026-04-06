@@ -308,13 +308,6 @@ Generate coverage report:
 python -m pytest tests/test_analyzer.py --cov=src --cov-report=html
 ```
 
-## Contributing
-
-Pull requests welcome! For major changes, please open an issue first to discuss proposed changes.
-
-## License
-
-MIT License - see LICENSE file for details.
 
 ## Author
 
