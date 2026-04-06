@@ -2,10 +2,6 @@
 
 > A production-grade alert deduplication & root cause analysis system for ops teams drowning in alerts.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
-
 ## The Problem
 
 Operations teams receive **hundreds of alerts daily** from Datadog, Splunk, Prometheus, and custom sources. Many are duplicates or related to the same underlying incident. Manual deduplication and root cause analysis wastes **20-30 minutes per incident**.
@@ -324,14 +320,13 @@ MIT License - see LICENSE file for details.
 
 **Pratiksha Chaudhari**
 - GitHub: [@pratikshachaudhari](https://github.com/pratikshachaudhari)
-- LinkedIn: [Pratiksha Chaudhari](https://www.linkedin.com/in/pratikshachaudhari)
-- Email: pratiksha.chaudhari@example.com
+- LinkedIn: [Pratiksha Chaudhari](www.linkedin.com/in/pratiksha-c-8990001b3)
+- Email: pratikshamilan19@gmail.com
 
 ## Acknowledgments
 
 - Built to solve real alert fatigue problems in production ops
-- Inspired by alert management challenges at TCS (ASTROID platform)
-- Designed to impress recruiters at Citi, JPMorgan, Accenture, and similar tech companies
+- Inspired by alert management challenges at industries
 
 ---
 
